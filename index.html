@@ -6,16 +6,16 @@
     <title>Privacy Policy - Alarm App</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #0c0c0c;
-            --card-color: #161618;
-            --border-color: #242426;
+            --bg-color: #000000;
             --text-primary: #ffffff;
-            --text-secondary: #8c8c92;
-            --text-muted: #4e4e54;
-            --accent-color: #ffffff;
+            --text-secondary: #888888;
+            --border-color: #1a1a1a;
+            --border-hover: #ffffff;
+            --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition-premium: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         * {
@@ -25,292 +25,516 @@
         }
 
         body {
-            font-family: 'Outfit', sans-serif;
+            font-family: var(--font-family);
             background-color: var(--bg-color);
             color: var(--text-primary);
-            line-height: 1.6;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 120px;
+        }
+
+        /* Large fluid container */
+        .wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Nike-style Header/Navbar */
+        header.brand-nav {
+            height: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 80px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo svg {
+            width: 24px;
+            height: 24px;
+            fill: #ffffff;
+        }
+
+        .nav-meta {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 100px;
+        }
+
+        /* Giant Hero Section */
+        .hero {
+            margin-bottom: 140px;
+            position: relative;
+        }
+
+        .hero-badge {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            display: inline-block;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        h1.hero-title {
+            font-size: clamp(48px, 8vw, 110px);
+            font-weight: 900;
+            line-height: 0.9;
+            letter-spacing: -4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        h1.hero-title span {
+            font-weight: 200;
+            color: var(--text-secondary);
+        }
+
+        .hero-desc {
+            font-size: clamp(20px, 2.5vw, 32px);
+            font-weight: 300;
+            line-height: 1.4;
+            color: var(--text-secondary);
+            max-width: 900px;
+            letter-spacing: -0.5px;
+            margin-bottom: 48px;
+            animation: fadeInUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Bold Manifesto Block */
+        .manifesto {
+            background-color: #080808;
+            border: 1px solid var(--border-color);
+            padding: 80px 60px;
+            border-radius: 32px;
+            margin-bottom: 120px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .manifesto::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: #ffffff;
+        }
+
+        .manifesto-tag {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+        }
+
+        .manifesto-text {
+            font-size: clamp(24px, 3.5vw, 44px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            text-transform: uppercase;
+        }
+
+        /* Big Permissions Section */
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -1.5px;
+        }
+
+        /* Large Grid Grid Layout */
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-bottom: 120px;
+        }
+
+        /* Premium Color-Inverting Card Interaction */
+        .permission-card {
+            border: 1px solid var(--border-color);
+            background-color: #050505;
+            border-radius: 24px;
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 380px;
+            transition: var(--transition-premium);
+            cursor: pointer;
+        }
+
+        .card-top {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            padding: 40px 20px;
-        }
-
-        /* Ambient animated backgrounds */
-        .ambient-glow {
-            position: fixed;
-            top: -20%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80vw;
-            height: 60vh;
-            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0) 70%);
-            z-index: -1;
-            pointer-events: none;
-            animation: breathe 8s ease-in-out infinite alternate;
-        }
-
-        @keyframes breathe {
-            0% { opacity: 0.6; transform: translateX(-50%) scale(0.9); }
-            100% { opacity: 1.0; transform: translateX(-50%) scale(1.1); }
-        }
-
-        .container {
-            max-width: 800px;
-            width: 100%;
-            background-color: var(--card-color);
             border: 1px solid var(--border-color);
-            border-radius: 32px;
-            padding: 48px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            opacity: 0;
-            transform: translateY(30px);
+            border-radius: 12px;
+            transition: var(--transition-premium);
+        }
+
+        .card-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #ffffff;
+            transition: var(--transition-premium);
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .card-desc {
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            transition: var(--transition-premium);
+        }
+
+        .card-tech {
+            font-family: monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            transition: var(--transition-premium);
+        }
+
+        /* Nike Color Inversion Hover Effect */
+        .permission-card:hover {
+            background-color: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+            transform: translateY(-8px);
+        }
+
+        .permission-card:hover .card-icon {
+            background-color: #000000;
+            border-color: #000000;
+        }
+
+        .permission-card:hover .card-icon svg {
+            fill: #ffffff;
+        }
+
+        .permission-card:hover .card-desc {
+            color: #444444;
+        }
+
+        .permission-card:hover .card-tech {
+            color: #888888;
+            border-color: #e5e5e5;
+        }
+
+        /* Full Width Detail Block */
+        .detail-block {
+            border-top: 1px solid var(--border-color);
+            padding: 80px 0;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+        }
+
+        .detail-left h3 {
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .detail-right p {
+            font-size: 18px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 80px;
+        }
+
+        .footer-logo {
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 900;
+            letter-spacing: -3px;
+            text-transform: uppercase;
+            line-height: 0.9;
+        }
+
+        .footer-meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 400;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
-        header {
-            text-align: center;
-            margin-bottom: 48px;
-        }
-
-        .icon-container {
-            width: 64px;
-            height: 64px;
-            background-color: var(--text-primary);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0 auto 24px auto;
-            transition: transform 0.5s ease;
-        }
-
-        .icon-container:hover {
-            transform: rotate(360deg);
-        }
-
-        .icon-container svg {
-            width: 32px;
-            height: 32px;
-            fill: var(--bg-color);
-        }
-
-        h1 {
-            font-size: 36px;
-            font-weight: 500;
-            letter-spacing: -1px;
-            margin-bottom: 12px;
-            background: linear-gradient(180deg, #ffffff 0%, #a2a2a6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .subtitle {
-            font-size: 16px;
-            font-weight: 300;
-            color: var(--text-secondary);
-            letter-spacing: 0.5px;
-        }
-
-        .intro-text {
-            font-size: 18px;
-            font-weight: 300;
-            color: var(--text-secondary);
-            margin-bottom: 40px;
-            line-height: 1.7;
-            text-align: center;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 32px;
-        }
-
-        section {
-            margin-bottom: 40px;
-            animation: fadeIn 1.5s ease forwards;
-        }
-
-        h2 {
-            font-size: 20px;
-            font-weight: 600;
-            letter-spacing: -0.3px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-        }
-
-        h2::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background-color: var(--border-color);
-            margin-left: 20px;
-        }
-
-        .permission-list {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .permission-card {
-            background-color: rgba(255, 255, 255, 0.01);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 24px;
-            transition: all 0.3s ease;
-        }
-
-        .permission-card:hover {
-            border-color: rgba(255, 255, 255, 0.15);
-            background-color: rgba(255, 255, 255, 0.02);
-            transform: translateY(-2px);
-        }
-
-        .permission-title {
-            font-size: 16px;
-            font-weight: 500;
-            margin-bottom: 8px;
-            color: var(--text-primary);
-        }
-
-        .permission-desc {
-            font-size: 14px;
-            font-weight: 300;
-            color: var(--text-secondary);
-            margin-bottom: 12px;
-        }
-
-        .permission-tech {
-            font-family: monospace;
-            font-size: 11px;
-            color: var(--text-muted);
-            background-color: rgba(255, 255, 255, 0.03);
-            padding: 4px 8px;
-            border-radius: 6px;
-            display: inline-block;
-        }
-
-        p.text-block {
-            font-size: 15px;
-            font-weight: 300;
-            color: var(--text-secondary);
-            line-height: 1.8;
-            margin-bottom: 16px;
-        }
-
-        footer {
-            margin-top: 60px;
-            text-align: center;
-            border-top: 1px solid var(--border-color);
-            padding-top: 32px;
-            font-size: 13px;
-            color: var(--text-muted);
+        @media (max-width: 900px) {
+            .brand-nav {
+                margin-bottom: 40px;
+            }
+            .manifesto {
+                padding: 40px 30px;
+            }
+            .detail-block {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 40px 0;
+            }
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 40px;
+            }
+            .footer-meta {
+                text-align: left;
+            }
         }
 
         @media (max-width: 600px) {
-            .container {
-                padding: 24px;
-                border-radius: 24px;
+            .wrapper {
+                padding: 0 20px;
             }
-            h1 {
-                font-size: 28px;
+            .permissions-grid {
+                grid-template-columns: 1fr;
             }
-            body {
-                padding: 20px 10px;
+            .permission-card {
+                min-height: 320px;
+                padding: 32px 24px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="ambient-glow"></div>
-    <div class="container">
-        <header>
-            <div class="icon-container">
+    <div class="wrapper">
+        <!-- Minimalist Brand Header -->
+        <header class="brand-nav">
+            <div class="logo">
                 <svg viewBox="0 0 24 24">
                     <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
                 </svg>
+                <span>Alarm</span>
             </div>
-            <h1>Privacy Policy</h1>
-            <div class="subtitle">Alarm App — Simple, Private, Offline</div>
+            <div class="nav-meta">Privacy Commitment</div>
         </header>
 
+        <!-- Giant Bold Hero Section -->
         <main>
-            <p class="intro-text">
-                Your privacy is as important to us as your time. This application is designed to operate completely offline, ensuring your personal routine, sleep statistics, and notifications remain strictly private.
-            </p>
+            <section class="hero">
+                <span class="hero-badge">Verified Compliance</span>
+                <h1 class="hero-title">Zero Cloud.<br><span>Absolute Privacy.</span></h1>
+                <p class="hero-desc">
+                    A minimalist alarm system designed strictly offline. Your personal schedules, haptics, and sleep routines are preserved locally—never uploaded, tracked, or shared.
+                </p>
+            </section>
 
-            <section>
-                <h2>1. Device Permissions & Usage</h2>
-                <div class="permission-list">
-                    <div class="permission-card">
-                        <div class="permission-title">Precise Alarm Scheduling</div>
-                        <div class="permission-desc">Allows the app to schedule exact alarm triggers so that you wake up precisely on time without any system delays or battery optimization drift.</div>
-                        <div class="permission-tech">SCHEDULE_EXACT_ALARM, USE_EXACT_ALARM</div>
-                    </div>
+            <!-- Bold Manifesto Block -->
+            <section class="manifesto">
+                <span class="manifesto-tag">Our Standard</span>
+                <p class="manifesto-text">
+                    "NO DATA PIPELINES. NO EXTERNAL TRACKERS. NO THIRD-PARTY ALGORITHMS."
+                </p>
+            </section>
 
-                    <div class="permission-card">
-                        <div class="permission-title">Overlay & Fullscreen Alert</div>
-                        <div class="permission-desc">Enables the alarm ringing screen to present itself over the lockscreen and display full-screen interactive controls even when your phone is locked.</div>
-                        <div class="permission-tech">USE_FULL_SCREEN_INTENT, SYSTEM_ALERT_WINDOW</div>
-                    </div>
+            <!-- Permissions Grid Section -->
+            <section class="section-header">
+                <h2>Required Permissions</h2>
+            </section>
 
-                    <div class="permission-card">
-                        <div class="permission-title">Continuous Background Playback</div>
-                        <div class="permission-desc">Ensures the active alarm sound loops reliably even if you switch apps, locking the foreground execution so the alarm remains stable until dismissed.</div>
-                        <div class="permission-tech">FOREGROUND_SERVICE, FOREGROUND_SERVICE_ALARM, FOREGROUND_SERVICE_MEDIA_PLAYBACK</div>
+            <section class="permissions-grid">
+                <!-- 1. Precise Alarm Scheduling -->
+                <div class="permission-card">
+                    <div class="card-top">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M22 5.72l-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39L6.6 1.86 2 5.72l1.29 1.53 4.59-3.86zM12 4c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7zm1-11h-2v6l5.25 3.15.75-1.23-4.5-2.67V9z"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Precise Scheduling</h3>
+                        <p class="card-desc">Allows the app to schedule exact alarm triggers so you wake up on time without battery optimization drift.</p>
                     </div>
+                    <div class="card-tech">SCHEDULE_EXACT_ALARM, USE_EXACT_ALARM</div>
+                </div>
 
-                    <div class="permission-card">
-                        <div class="permission-title">Vibration Feedback</div>
-                        <div class="permission-desc">Allows custom vibration patterns to trigger alongside custom ringtones to increase active alarm reliability and wake-up awareness.</div>
-                        <div class="permission-tech">VIBRATE</div>
+                <!-- 2. Overlay & Fullscreen Alert -->
+                <div class="permission-card">
+                    <div class="card-top">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V7h14v12zm-7-2h2v-2h-2v2zm0-4h2V9h-2v2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Fullscreen Overlay</h3>
+                        <p class="card-desc">Enables the ringing interface to display over the lockscreen and present interactive controls instantly.</p>
                     </div>
+                    <div class="card-tech">USE_FULL_SCREEN_INTENT, SYSTEM_ALERT_WINDOW</div>
+                </div>
 
-                    <div class="permission-card">
-                        <div class="permission-title">Device Reboot Resilience</div>
-                        <div class="permission-desc">Automatically re-evaluates and schedules all of your enabled alarms when your device completes rebooting, preventing missed mornings.</div>
-                        <div class="permission-tech">RECEIVE_BOOT_COMPLETED</div>
+                <!-- 3. Continuous Background Playback -->
+                <div class="permission-card">
+                    <div class="card-top">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Background Service</h3>
+                        <p class="card-desc">Ensures the active alarm plays and loops reliably in the background until dismissed or snoozed.</p>
                     </div>
+                    <div class="card-tech">FOREGROUND_SERVICE, MEDIA_PLAYBACK</div>
+                </div>
 
-                    <div class="permission-card">
-                        <div class="permission-title">Daily Motivation Alerts</div>
-                        <div class="permission-desc">Delivers beautiful, curated quotes directly to your notification shade several times a day if you have enabled Daily Motivation.</div>
-                        <div class="permission-tech">POST_NOTIFICATIONS</div>
+                <!-- 4. Haptic Vibration -->
+                <div class="permission-card">
+                    <div class="card-top">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M0 15h2v-6H0v6zm3 2h2V7H3v10zm18-10v10h2V7h-2zm-3 10h2V7h-2v10zM8 5h8c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2H8c-1.1 0-2-.9-2-2V7c0-1.1.9-2 2-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Vibration Feedback</h3>
+                        <p class="card-desc">Allows device hardware to trigger synchronized rhythmic physical vibration patterns alongside audio.</p>
                     </div>
+                    <div class="card-tech">VIBRATE</div>
+                </div>
+
+                <!-- 5. Reboot Resilience -->
+                <div class="permission-card">
+                    <div class="card-top">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Reboot Resilience</h3>
+                        <p class="card-desc">Automatically restores and re-schedules your active alarms directly upon device system startup.</p>
+                    </div>
+                    <div class="card-tech">RECEIVE_BOOT_COMPLETED</div>
+                </div>
+
+                <!-- 6. Daily Motivation Alerts -->
+                <div class="permission-card">
+                    <div class="card-top">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Motivation Alerts</h3>
+                        <p class="card-desc">Delivers beautiful, highly curated, and inspiring reflections straight to your status notification tray.</p>
+                    </div>
+                    <div class="card-tech">POST_NOTIFICATIONS</div>
                 </div>
             </section>
 
-            <section>
-                <h2>2. Complete Offline Storage</h2>
-                <p class="text-block">
-                    This application is fully offline and relies exclusively on local device storage. All custom alarm titles, scheduled days, snooze durations, sleep stats, and quote progress indexes are saved locally on your device via secure SharedPreferences.
-                </p>
-                <p class="text-block">
-                    No analytics tracking, third-party cookies, or cloud-based collection algorithms are integrated into our services. We do not transmit or share any routine details with any remote servers or third parties.
-                </p>
+            <!-- Complete Offline Storage Details -->
+            <section class="detail-block">
+                <div class="detail-left">
+                    <h3>01 / Local Architecture</h3>
+                </div>
+                <div class="detail-right">
+                    <p>
+                        All user configurations—including alarm settings, audio tracks, custom labels, snooze parameters, and daily scrolling statistics—are recorded directly in SharedPreferences on your physical device. 
+                    </p>
+                    <p>
+                        Our architecture integrates zero cloud pipelines, zero third-party analytical SDKs, and zero internet-dependent storage. Your routine remains yours alone.
+                    </p>
+                </div>
             </section>
 
-            <section>
-                <h2>3. Policy Compliance & Inquiries</h2>
-                <p class="text-block">
-                    This Privacy Policy is compiled in full compliance with the Google Play Developer Account standards and standard worldwide data protection regulations. 
-                </p>
-                <p class="text-block">
-                    If you have any questions or require support regarding this policy, feel free to contact developer support through your app store interface.
-                </p>
+            <section class="detail-block">
+                <div class="detail-left">
+                    <h3>02 / Full Compliance</h3>
+                </div>
+                <div class="detail-right">
+                    <p>
+                        This privacy statement is fully certified to meet Google Play Developer standards and global regulations on user offline data security.
+                    </p>
+                    <p>
+                        If you have any questions or require further support regarding our strict offline commitment, you can easily contact us via developer support.
+                    </p>
+                </div>
             </section>
         </main>
 
+        <!-- Nike-Style Brand Footer -->
         <footer>
-            <p>Last Updated: May 2026</p>
-            <p>© 2026 Minimalist Alarm App. Built with Privacy First.</p>
+            <div class="footer-logo">
+                PRIVACY<br>COMMITTED.
+            </div>
+            <div class="footer-meta">
+                <span>Last Updated: May 24, 2026</span>
+                <span>© 2026 Minimalist Alarm App. All Rights Reserved.</span>
+            </div>
         </footer>
     </div>
 </body>
